@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Regelregister Vlaanderen - Studietoelage hoger onderwijs</title>
+    <style>
+      :root {
+        --yellow: #ffed00;
+        --blue: #0055cc;
+        --ink: #333332;
+        --muted: #687483;
+        --line: #cfd5dd;
+        --soft: #f7f9fc;
+        --green: #009e47;
+        --warn: #ffa10a;
+        --white: #fff;
+        --code: #17202a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          16px/1.55 Arial,
+          Helvetica,
+          sans-serif;
+        background: #fff;
+      }
+      a {
+        color: var(--blue);
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        background: #fff;
+        padding: 0.75rem;
+        z-index: 9;
+      }
+      .global {
+        background: var(--yellow);
+        border-bottom: 1px solid #e2d300;
+      }
+      .global-inner,
+      .wrap {
+        max-width: 1180px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      .global-inner {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .brandmark {
+        width: 44px;
+        height: 44px;
+        background: #111;
+        color: var(--yellow);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 24px;
+        clip-path: polygon(50% 0, 100% 25%, 88% 90%, 50% 100%, 12% 90%, 0 25%);
+      }
+      .brand strong {
+        font-size: 21px;
+      }
+      .brand small {
+        display: block;
+        font-weight: 700;
+      }
+      .global nav {
+        margin-left: auto;
+        display: flex;
+        gap: 24px;
+      }
+      .global nav a {
+        color: #111;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .hero {
+        background: linear-gradient(120deg, #fff 0 72%, var(--yellow) 72%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero .wrap {
+        padding-top: 54px;
+        padding-bottom: 54px;
+      }
+      .crumb {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 22px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(36px, 5vw, 60px);
+        line-height: 1.07;
+        margin: 0.3rem 0 1rem;
+        max-width: 820px;
+      }
+      .lede {
+        font-size: 20px;
+        max-width: 760px;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .badge {
+        background: #fff;
+        border: 1px solid var(--line);
+        padding: 6px 10px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .badge.active {
+        border-color: var(--green);
+        color: #006b32;
+      }
+      .badge.active:before {
+        content: '● ';
+        color: var(--green);
+      }
+      main.wrap {
+        padding-top: 42px;
+        padding-bottom: 70px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+        gap: 40px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 26px;
+        margin-bottom: 24px;
+      }
+      .card h2,
+      .card h3 {
+        margin-top: 0;
+      }
+      .summary {
+        font-size: 18px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 0;
+      }
+      .facts dt,
+      .facts dd {
+        margin: 0;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .facts dt {
+        font-weight: 700;
+      }
+      .steps {
+        counter-reset: s;
+      }
+      .step {
+        position: relative;
+        padding: 0 0 24px 48px;
+        border-left: 3px solid var(--yellow);
+        margin-left: 16px;
+      }
+      .step:before {
+        counter-increment: s;
+        content: counter(s);
+        position: absolute;
+        left: -18px;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--yellow);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .step h3 {
+        margin: 0 0 6px;
+      }
+      .legal {
+        border-left: 5px solid var(--blue);
+        background: var(--soft);
+      }
+      .aside-card {
+        background: var(--soft);
+        border-top: 5px solid var(--yellow);
+        padding: 22px;
+        margin-bottom: 24px;
+      }
+      .aside-card label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .aside-card select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #8695a8;
+        background: #fff;
+      }
+      .btn {
+        display: inline-block;
+        border: 0;
+        background: var(--blue);
+        color: #fff;
+        padding: 11px 16px;
+        text-decoration: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn.secondary {
+        background: #fff;
+        color: var(--blue);
+        border: 2px solid var(--blue);
+      }
+      .repr-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 14px;
+      }
+      .format {
+        display: inline-block;
+        background: #e7eef9;
+        color: #163e77;
+        padding: 4px 9px;
+        font: 700 13px monospace;
+      }
+      .codebar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0d151c;
+        color: #fff;
+        padding: 10px 14px;
+      }
+      .codebar button {
+        background: transparent;
+        border: 1px solid #83909c;
+        color: #fff;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+      .code {
+        background: var(--code);
+        color: #eff5fb;
+        margin: 0;
+        padding: 22px;
+        overflow: auto;
+        min-height: 430px;
+        font:
+          14px/1.55 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        white-space: pre;
+      }
+      .kw {
+        color: #ffcf5c;
+      }
+      .str {
+        color: #9ee6a7;
+      }
+      .com {
+        color: #9ca9b4;
+      }
+      .uri {
+        color: #86c8ff;
+      }
+      .rule {
+        color: #f4a8ff;
+      }
+      .hidden {
+        display: none;
+      }
+      .notice {
+        border: 1px solid #86afdf;
+        background: #eef5ff;
+        padding: 14px;
+        margin-bottom: 20px;
+      }
+      .endpoint {
+        font-family: monospace;
+        overflow-wrap: anywhere;
+        background: #fff;
+        padding: 10px;
+        border: 1px solid var(--line);
+      }
+      footer {
+        background: #222;
+        color: #fff;
+        padding: 38px 0;
+      }
+      footer a {
+        color: #fff;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .prototype {
+        color: #ffd900;
+        font-weight: 700;
+      }
+      @media (max-width: 800px) {
+        .global nav {
+          display: none;
+        }
+        .hero {
+          background: #fff;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .facts dt {
+          padding-bottom: 0;
+          border: 0;
+        }
+        .facts dd {
+          padding-top: 4px;
+        }
+        .foot {
+          display: block;
+        }
+        .repr-head {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ga naar inhoud</a>
+    <header class="global">
+      <div class="global-inner">
+        <div class="brandmark" aria-hidden="true">V</div>
+        <div class="brand">
+          <strong>Vlaamse overheid</strong
+          ><small>Register van beslissingsregels</small>
+        </div>
+        <nav aria-label="Hoofdnavigatie">
+          <a href="#regel">Regels</a><a href="#werking">Hoe werkt het?</a
+          ><a href="#api">Voor ontwikkelaars</a>
+        </nav>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="wrap">
+        <div class="crumb">
+          Vlaanderen.be / Beslissingsregels / Onderwijs en Vorming
+        </div>
+        <div class="eyebrow">Gepubliceerde beslissingsregel</div>
+        <h1>Recht op een studietoelage hoger onderwijs</h1>
+        <p class="lede">
+          Deze regel legt in begrijpelijke taal uit wanneer een student in
+          aanmerking komt. Dezelfde officiële regel is ook beschikbaar als
+          uitvoerbare IBM ODM-regel en als Notation3.
+        </p>
+        <div class="badges">
+          <span class="badge active">Geldig</span
+          ><span class="badge">Versie 2026.1</span
+          ><span class="badge">Laatst gewijzigd 1 september 2026</span
+          ><span class="badge">URI: /regels/studietoelage</span>
+        </div>
+      </div>
+    </section>
+    <main id="main" class="wrap">
+      <div class="grid">
+        <div>
+          <section id="regel" class="card">
+            <h2>Wat betekent deze regel?</h2>
+            <p class="summary">
+              Je kunt recht hebben op een studietoelage als je bent ingeschreven
+              voor een erkende opleiding, je voldoet aan de
+              nationaliteitsvoorwaarden en het inkomen van je leefeenheid onder
+              de toepasselijke grens blijft.
+            </p>
+            <div class="facts">
+              <dt>Beslissende dienst</dt>
+              <dd>Agentschap voor Onderwijsdiensten</dd>
+              <dt>Toepassing</dt>
+              <dd>Academiejaar 2026-2027</dd>
+              <dt>Peildatum</dt>
+              <dd>Datum waarop de aanvraag wordt beoordeeld</dd>
+              <dt>Uitkomst</dt>
+              <dd>Toegekend, geweigerd of bijkomende informatie nodig</dd>
+              <dt>Juridische basis</dt>
+              <dd>
+                <a href="#juridisch"
+                  >Codex Hoger Onderwijs, bepalingen over studiefinanciering</a
+                >
+              </dd>
+            </div>
+          </section>
+          <section id="werking" class="card">
+            <h2>Hoe wordt je aanvraag beoordeeld?</h2>
+            <div class="step">
+              <h3>1. Erkende inschrijving</h3>
+              <p>
+                Je bent ingeschreven voor voldoende studiepunten in een erkende
+                opleiding en instelling.
+              </p>
+            </div>
+            <div class="step">
+              <h3>2. Nationaliteitsvoorwaarde</h3>
+              <p>
+                Je voldoet aan één van de toegelaten nationaliteits- of
+                verblijfsvoorwaarden.
+              </p>
+            </div>
+            <div class="step">
+              <h3>3. Financiële voorwaarde</h3>
+              <p>
+                Het referentie-inkomen wordt vergeleken met de grens die past
+                bij het aantal punten in je leefeenheid.
+              </p>
+            </div>
+            <div class="step">
+              <h3>4. Betrouwbare bewijsstukken</h3>
+              <p>
+                Gegevens uit authentieke bronnen tellen rechtstreeks mee. Andere
+                gegevens tellen mee wanneer een bevoegde controleur ze
+                bevestigt.
+              </p>
+            </div>
+          </section>
+          <section id="juridisch" class="card legal">
+            <h2>Waarom bestaat deze regel?</h2>
+            <p>
+              De juridische basis, geldigheidsperiode en afzonderlijke
+              deelvoorwaarden worden samen met de regel gepubliceerd. Zo is
+              zichtbaar welke versie op de peildatum gold. De machinecontrole
+              bewijst dat een beslissing uit regel en dossier volgt, niet dat de
+              digitale regel de wet juridisch volledig of foutloos weergeeft.
+            </p>
+          </section>
+          <section id="representation" class="card">
+            <div class="repr-head">
+              <div>
+                <div class="eyebrow">Technische representatie</div>
+                <h2 id="repr-title">IBM ODM Business Action Language</h2>
+              </div>
+              <span class="format" id="mime">text/vnd.ibm.odm</span>
+            </div>
+            <div class="notice" id="negotiated">
+              Gesimuleerd antwoord op <strong>Accept: text/vnd.ibm.odm</strong>.
+              In productie kiest de server deze representatie via HTTP content
+              negotiation.
+            </div>
+            <div class="codebar">
+              <span id="filename">studietoelage.bal</span
+              ><button id="copy" type="button">Kopieer</button>
+            </div>
+            <pre class="code"><code id="code"></code></pre>
+          </section>
+        </div>
+        <aside>
+          <div class="aside-card" id="api">
+            <h2>Bekijk een andere vorm</h2>
+            <label for="representation-picker">Gevraagde representatie</label
+            ><select id="representation-picker">
+              <option value="html">Menselijk leesbaar (HTML)</option>
+              <option value="odm" selected>IBM ODM (BAL)</option>
+              <option value="n3">Notation3 (N3)</option>
+            </select>
+            <p>
+              <button type="button" class="btn" id="request">
+                Vraag representatie op
+              </button>
+            </p>
+            <p id="accept-help">Accept-header: <code>text/vnd.ibm.odm</code></p>
+          </div>
+          <div class="aside-card">
+            <h3>Canonieke URI</h3>
+            <p class="endpoint">
+              https://regels.vlaanderen.be/id/regel/studietoelage-hoger-onderwijs
+            </p>
+            <p>
+              De URI blijft gelijk. Alleen de representatie verschilt volgens de
+              <code>Accept</code>-header.
+            </p>
+          </div>
+          <div class="aside-card">
+            <h3>Voorbeeld met curl</h3>
+            <p class="endpoint" id="curl">
+              curl -H "Accept: text/vnd.ibm.odm"
+              https://regels.vlaanderen.be/id/regel/studietoelage-hoger-onderwijs
+            </p>
+          </div>
+          <div class="aside-card">
+            <h3>Transparantie</h3>
+            <ul>
+              <li>versie en geldigheid</li>
+              <li>juridische basis per voorwaarde</li>
+              <li>vereiste gegevens en bewijs</li>
+              <li>uitleg en controleerbaar bewijs</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>Vlaamse overheid</strong>
+          <p>Register van beslissingsregels</p>
+        </div>
+        <div>
+          <span class="prototype">Conceptmock-up</span>
+          <p>Geen officiële publicatie of juridisch advies.</p>
+        </div>
+        <div>
+          <a href="#">Toegankelijkheid</a> · <a href="#">Privacy</a> ·
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      ;(() => {
+        const root = document
+        const picker = root.querySelector('#representation-picker'),
+          code = root.querySelector('#code'),
+          title = root.querySelector('#repr-title'),
+          mime = root.querySelector('#mime'),
+          filename = root.querySelector('#filename'),
+          note = root.querySelector('#negotiated'),
+          curl = root.querySelector('#curl'),
+          help = root.querySelector('#accept-help')
+        const reps = {
+          html: {
+            title: 'Menselijk leesbare HTML',
+            mime: 'text/html',
+            file: 'studietoelage.html',
+            code: `&lt;article typeof="regels:Beslissingsregel"&gt;\n  &lt;h1 property="dct:title"&gt;Recht op een studietoelage&lt;/h1&gt;\n  &lt;p&gt;Je komt in aanmerking wanneer je inschrijving,\n     verblijfssituatie en inkomen aan de voorwaarden voldoen.&lt;/p&gt;\n  &lt;link property="regels:juridischeBasis"\n        href="https://codex.vlaanderen.be/..."&gt;\n&lt;/article&gt;`,
+          },
+          odm: {
+            title: 'IBM ODM Business Action Language',
+            mime: 'text/vnd.ibm.odm',
+            file: 'studietoelage.bal',
+            code: `definitions\n  set 'de peildatum' to the assessment date of the application;\n  set 'het toepasselijke inkomen' to the reference income of the household;\n\nrule 'Erkende inschrijving'\neffectiveDate: 2026-09-01\nif\n  the enrollment of the applicant is recognized\n  and the study credits of the enrollment is at least 27\nthen\n  set the enrollment condition of the application to true;\n\nrule 'Recht op studietoelage'\neffectiveDate: 2026-09-01\nif\n  the enrollment condition of the application is true\n  and the nationality condition of the application is true\n  and 'het toepasselijke inkomen' is less than or equal to\n      the income ceiling for the household points\nthen\n  set the decision of the application to "TOEGEKEND";\nelse\n  request the missing evidence for the application;`,
+          },
+          n3: {
+            title: 'Notation3',
+            mime: 'text/n3',
+            file: 'studietoelage.n3',
+            code: `@prefix regels: &lt;https://data.vlaanderen.be/ns/regels#&gt;.\n@prefix ex: &lt;https://regels.vlaanderen.be/id/&gt;.\n@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;.\n\n{\n  ?aanvraag ex:peildatum ?datum;\n             ex:aanvrager ?student;\n             ex:dossier ?dossier.\n  ?dossier regels:toegelatenBewijs ?bewijs.\n  ?bewijs ex:bevestigt [\n      ex:erkendeInschrijving true;\n      ex:nationaliteitsvoorwaarde true;\n      ex:referentieInkomen ?inkomen;\n      ex:inkomensgrens ?grens\n  ].\n  ?inkomen math:notGreaterThan ?grens.\n}\n=&gt;\n{\n  ?aanvraag regels:beslissing ex:Toegekend;\n             regels:toegepasteRegel ex:regel/studietoelage-2026.\n}.`,
+          },
+        }
+        function render(key) {
+          const r = reps[key]
+          title.textContent = r.title
+          mime.textContent = r.mime
+          filename.textContent = r.file
+          code.innerHTML = r.code
+          note.innerHTML = `Gesimuleerd antwoord op <strong>Accept: ${r.mime}</strong>. In productie kiest de server deze representatie via HTTP content negotiation.`
+          help.innerHTML = `Accept-header: <code>${r.mime}</code>`
+          curl.textContent = `curl -H "Accept: ${r.mime}" https://regels.vlaanderen.be/id/regel/studietoelage-hoger-onderwijs`
+          location.hash = 'representation'
+        }
+        root
+          .querySelector('#request')
+          .addEventListener('click', () => render(picker.value))
+        root.querySelector('#copy').addEventListener('click', async (e) => {
+          await navigator.clipboard.writeText(code.textContent)
+          e.target.textContent = 'Gekopieerd'
+          setTimeout(() => (e.target.textContent = 'Kopieer'), 1400)
+        })
+        render('odm')
+      })()
+    </script>
+  </body>
+</html>

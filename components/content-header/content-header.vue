@@ -4,10 +4,7 @@
     mod-large
     mod-show-mobile
     :mod-context="context"
-    :background="{
-      src: '//www.vlaanderen.be/sites/default/files/ip_acm/page_banner_narrow/header.jpg',
-      alt: 'Content Header',
-    }"
+    :background="backgroundImage"
   >
     <div v-if="title" class="vl-content-header__logo-wrapper">
       <vl-content-header-entity :title="title" />
@@ -24,6 +21,24 @@
 
 <script setup lang="ts" name="contentHeader">
 import type { Header } from '~/types/header'
+import type { Background } from '~/types/background'
+
+interface Props extends Header {
+  background?: Background
+}
+
+const props = defineProps<Props>()
+
+const backgroundImage = computed(() => {
+  if (props.background) {
+    return props.background
+  }
+  return {
+    src: '//www.vlaanderen.be/sites/default/files/ip_acm/page_banner_narrow/header.jpg',
+    alt: 'Content Header',
+  }
+})
+
 onMounted(() => {
   const headerScript = document.createElement('script')
   switch (import.meta.env.VITE_ENVIRONMENT) {
@@ -42,5 +57,4 @@ onMounted(() => {
 
   document.getElementById('header-container')?.appendChild(headerScript)
 })
-defineProps<Header>()
 </script>

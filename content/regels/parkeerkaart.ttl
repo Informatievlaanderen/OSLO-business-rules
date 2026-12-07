@@ -1,0 +1,30 @@
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix person: <http://www.w3.org/ns/person#> .
+@prefix ex:     <https://example.org/> .
+@prefix eli:    <http://data.europa.eu/eli/ontology#> .
+@prefix org:    <http://www.w3.org/ns/org#> .
+
+ex:regel-parkeerkaart a regels:Regel ;
+    dct:title "Toekenning van de parkeerkaart voor personen met een handicap"@nl ;
+    regels:naamInUitdrukking "Parkeerkaart-1999" ;
+    regels:beslissendeDienst ex:fod-sociale-zekerheid ;
+    regels:juridischeBasis <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:uitdrukking ex:parkeerkaart-n3 , ex:parkeerkaart-bal ;
+    regels:invoer ex:invoer-invaliditeit , ex:invoer-ondersteLedematen , ex:invoer-verlamming , ex:invoer-zelfredzaamheid , ex:invoer-verplaatsing , ex:invoer-oorlogsinvaliditeit , ex:invoer-kindMobiliteit , ex:invoer-kindVerplaatsing , ex:invoer-pensioenleeftijd , ex:invoer-belraiAdl , ex:invoer-belraiIadlVervoer ;
+    regels:deelconditie ex:dc-invaliditeit , ex:dc-ondersteLedematen , ex:dc-verlamming , ex:dc-zelfredzaamheid , ex:dc-verplaatsing , ex:dc-oorlogsinvaliditeit , ex:dc-kindMobiliteit , ex:dc-kindVerplaatsing , ex:dc-belrai ;
+    dct:description "Toegekend als minstens één van de negen categorieën van art. 1, 1° aangetoond is zonder tegenspraak; geweigerd als toegelaten gegevens elke geldende categorie weerleggen; anders onvoldoende bewijs."@nl ;
+    regels:uitvoer ex:uitvoer-parkeerkaart .
+
+ex:parkeerkaart-n3 a regels:Uitdrukking ;
+    regels:regeltaal regels:Notation3 ;
+    regels:bestand <regels/gemeenschappelijk.n3> , <regels/parkeerkaart.n3> .
+
+ex:parkeerkaart-bal a regels:Uitdrukking ;
+    regels:regeltaal regels:IbmOdmBal ;
+    regels:bestand <regels/parkeerkaart.bal> .

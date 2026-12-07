@@ -7,7 +7,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'OSLO-frontend-template',
+      title: 'OSLO business rules',
       htmlAttrs: {
         lang: 'nl',
       },
